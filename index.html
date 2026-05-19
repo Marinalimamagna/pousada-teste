@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pousada Eco-Brisa | Luxury Hotel & Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset e Variáveis */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #1A3636;       /* Verde luxo profundo */
+            --secondary: #C7C8cc;     /* Cinza sofisticado */
+            --accent: #A27B5C;        /* Dourado queimado / Bronze */
+            --bg-light: #F9F7F5;      /* Off-white confortável */
+            --text-dark: #2C302E;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, .logo-text {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar Premium */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0));
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .logo-abstract {
+            width: 35px;
+            height: 35px;
+            border: 2px solid var(--accent);
+            transform: rotate(45deg);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s;
+        }
+
+        .logo:hover .logo-abstract {
+            transform: rotate(225deg);
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Botão de Reserva Principal */
+        .btn-reserva {
+            background-color: var(--accent);
+            color: #fff !important;
+            padding: 12px 28px;
+            border-radius: 0px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px !important;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease !important;
+        }
+
+        .btn-reserva:hover {
+            background-color: #8c6646;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* BOTÃO FLUTUANTE DO WHATSAPP */
+        .btn-whatsapp-flutuante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+            z-index: 9999;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-whatsapp-flutuante:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-whatsapp-flutuante svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        /* Hero Section Premium */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(26, 54, 54, 0.4), rgba(26, 54, 54, 0.3)), 
+                        url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            max-width: 900px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Seção Introdução */
+        .introducao {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .intro-texto h2 {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .intro-texto p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .intro-imagem img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            box-shadow: 20px 20px 0px var(--primary);
+        }
+
+        /* Seção de Amenidades */
+        .amenidades {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .amenidades-grid {
+            max-width: 1200px;
+            margin: 40px auto 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .amenidade-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .amenidade-item p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        /* Acomodações */
+        .acomodacoes {
+            padding: 100px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 60px;
+            font-weight: 600;
+        }
+
+        .grid-quartos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+        }
+
+        .quarto-card {
+            background: #fff;
+            border-bottom: 4px solid transparent;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+
+        .quarto-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .quarto-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .quarto-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .quarto-card:hover .quarto-img {
+            transform: scale(1.1);
+        }
+
+        .quarto-preco {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            color: #fff;
+            padding: 8px 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .quarto-info {
+            padding: 30px;
+        }
+
+        .quarto-info h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .quarto-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+            height: 70px;
+            overflow: hidden;
+        }
+
+        /* Localização & Mapa */
+        .localizacao-section {
+            padding: 100px 20px;
+            background-color: #F0EDE9;
+        }
+
+        .localizacao-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .mapa-texto h2 {
+            font-size: 38px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .mapa-texto p {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .info-endereco {
+            margin-bottom: 20px;
+        }
+
+        .info-endereco h4 {
+            font-size: 18px;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .mapa-box {
+            width: 100%;
+            height: 450px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 4px solid #fff;
+        }
+
+        .mapa-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Rodapé de Luxo */
+        footer {
+            background-color: #112222;
+            color: #fff;
+            padding: 80px 20px 30px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-col p, .footer-col a {
+            color: #ccc;
+            font-size: 14px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .introducao, .localizacao-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .intro-imagem img {
+                box-shadow: none;
+                height: 300px;
+            }
+            .hero h1 { font-size: 40px; }
+            .mapa-box { height: 350px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre a disponibilidade da pousada." class="btn-whatsapp-flutuante" target="_blank" title="Fale Conosco no WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.516 2.266 2.27 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.488 1.451 5.42 1.451 5.432 0 9.851-4.42 9.855-9.852.002-2.631-1.025-5.101-2.89-6.969C17.155 1.866 14.683 1.83 12.01 1.83c-5.435 0-9.856 4.419-9.86 9.851-.001 1.93.503 3.818 1.456 5.416l-.995 3.637 3.737-.98zM17.46 15.146c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        </svg>
+    </a>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-abstract"></div>
+                <span class="logo-text">Eco-Brisa</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#sobre">A Pousada</a></li>
+                    <li><a href="#experiencia">Experiência</a></li>
+                    <li><a href="#acomodacoes">Suítes</a></li>
+                    <li><a href="#localizacao">Como Chegar</a></li>
+                    <li><a href="https://motor-reservas-monjolo.vercel.app/" target="_blank" class="btn-reserva">Reservar Estadia</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <p>Um refúgio exclusivo de bem-estar</p>
+        <h1>A harmonia perfeita entre o luxo contemporâneo e a natureza primitiva.</h1>
+        <a href="SEU_LINK_DO_MOTOR_AQUI" target="_blank" class="btn-reserva" style="padding: 16px 40px;">Ver Disponibilidade</a>
+    </section>
+
+    <section id="sobre" class="introducao">
+        <div class="intro-texto">
+            <h2>Desconecte-se do ritmo urbano. Reconecte-se consigo.</h2>
+            <p>A Pousada Eco-Brisa foi desenhada para quem busca privacidade absoluta e sofisticação discreta. Cercada por paredões de rocha e mata nativa preservada, cada detalhe do nosso projeto arquitetônico exalta a beleza natural ao nosso redor.</p>
+            <p>Aqui, o tempo corre mais devagar. Desfrute de alta gastronomia sazonal, tratamentos terapêuticos integrados e acomodações com enxoval de fios egípcios.</p>
+        </div>
+        <div class="intro-imagem">
+            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" alt="Piscina da Pousada de Luxo">
+        </div>
+    </section>
+
+    <section id="experiencia" class="amenidades">
+        <h2>A Experiência Eco-Brisa</h2>
+        <div class="amenidades-grid">
+            <div class="amenidade-item">
+                <h3>Gastronomia Autoral</h3>
+                <p>Menu slow-food preparado com ingredientes colhidos na nossa própria horta orgânica.</p>
+            </div>
+            <div class="amenidade-item">
+                <h3>Spa & Wellness</h3>
+                <p>Massagens e terapias holísticas ao som dos pássaros e da brisa das árvores.</p>
+            </div>
+            <div class="amenidade-item">
+                <h3>Piscina de Borda Infinita</h3>
+                <p>Climatizada e com vista panorâmica definitiva para o vale e o pôr do sol.</p>
+            </div>
+            <div class="amenidade-item">
+                <h3>Experiências Exclusivas</h3>
+                <p>Trilhas privadas guiadas, piqueniques ao entardecer e noites de observação astral.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="acomodacoes" class="acomodacoes">
+        <h2 class="section-title">Suítes de Luxo</h2>
+        <p class="section-subtitle">Escolha o cenário da sua próxima história</p>
+        
+        <div class="grid-quartos">
+            <div class="quarto-card">
+                <div class="quarto-img-container">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80" alt="Suíte Premium" class="quarto-img">
+                    <div class="quarto-preco">A partir de R$ 890 / noite</div>
+                </div>
+                <div class="quarto-info">
+                    <h3>Suíte Vista Vale</h3>
+                    <p>Equipada com varanda panorâmica, cama king size, lençóis de 600 fios, adega privativa e sistema de som integrado.</p>
+                    <a href="https://motor-reservas-monjolo.vercel.app/" target="_blank" class="btn-reserva" style="display: block; text-align: center;">Disponibilidade</a>
+                </div>
+            </div>
+
+            <div class="quarto-card">
+                <div class="quarto-img-container">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Villa Master" class="quarto-img">
+                    <div class="quarto-preco">A partir de R$ 1.450 / noite</div>
+                </div>
+                <div class="quarto-info">
+                    <h3>Villa Master com Ofurô</h3>
+                    <p>Um refúgio totalmente isolado com deck privativo, ofurô de cedro japonês aquecido, lareira ecológica e teto de vidro.</p>
+                    <a href="https://motor-reservas-monjolo.vercel.app/" target="_blank" class="btn-reserva" style="display: block; text-align: center;">Disponibilidade</a>
+                </div>
+            </div>
+
+            <div class="quarto-card">
+                <div class="quarto-img-container">
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80" alt="Loft Nature" class="quarto-img">
+                    <div class="quarto-preco">A partir de R$ 1.900 / noite</div>
+                </div>
+                <div class="quarto-info">
+                    <h3>Loft Presidencial</h3>
+                    <p>Nossa acomodação máxima. Dois andares, piscina privativa no deck, concierge 24h dedicado e sala de banho integrada.</p>
+                    <a href="https://motor-reservas-monjolo.vercel.app/" target="_blank" class="btn-reserva" style="display: block; text-align: center;">Disponibilidade</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao" class="localizacao-section">
+        <div class="localizacao-container">
+            <div class="mapa-texto">
+                <h2>Onde Encontrar a Paz</h2>
+                <p>Nossa pousada está estrategicamente escondida em uma das áreas mais preservadas da Região Serrana, garantindo o silêncio necessário para sua renovação, mas com fácil acesso pelas principais rodovias.</p>
+                
+                <div class="info-endereco">
+                    <h4>Endereço</h4>
+                    <p>Estrada do Sol, Km 14 — Região Serrana, Rio de Janeiro, Brasil</p>
+                </div>
+                
+                <div class="info-endereco">
+                    <h4>Distâncias de Referência</h4>
+                    <p>• Do Aeroporto Internacional: 1h40min de carro<br>• Do Centro de Gastronomia local: 15 minutos</p>
+                </div>
+            </div>
+            <div class="mapa-box">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117904.38202534571!2d-43.063009581134015!3d-22.30272097491763!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDE4JzA5LjkiUyA0MsKwNTgnNTAuMiJX!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Pousada Eco-Brisa</h4>
+                <p>O luxo da simplicidade e do silêncio.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p>reservas@pousadaecobrisa.com.br</p>
+                <p>+55 (21) 99999-9999</p>
+            </div>
+            <div class="footer-col">
+                <h4>Redes Sociais</h4>
+                <a href="https://instagram.com/SEU_INSTAGRAM_AQUI" target="_blank" class="social-link">📸 Instagram</a>
+                <a href="https://wa.me/5531999894058" target="_blank" class="social-link">💬 WhatsApp Central</a>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <a href="#sobre">A Pousada</a>
+                <a href="#experiencia">Experiências</a>
+                <a href="#acomodacoes">Suítes</a>
+                <a href="#localizacao">Localização</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Pousada Eco-Brisa Luxury Hotel. Todos os direitos reservados.</p>
+            <p style="font-size: 11px; margin-top: 5px; color:#555;">Ambiente de homologação para testes de sistemas de reservas.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
